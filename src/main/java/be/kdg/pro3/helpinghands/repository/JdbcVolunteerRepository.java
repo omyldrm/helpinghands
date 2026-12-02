@@ -7,10 +7,8 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 @Repository
 @Profile("jdbc")
@@ -29,7 +27,8 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 rs.getString("last_name"),
                 rs.getString("email"),
                 rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null,
-                rs.getBoolean("is_student"), rs.getString("avatar_url"), rs.getLong("id") );
+                rs.getBoolean("is_student"), rs.getString("avatar_url"),
+                rs.getLong("id") );
     }
 
     public void addVolunteer(Volunteer volunteer) {
