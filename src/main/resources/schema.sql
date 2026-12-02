@@ -11,7 +11,7 @@ CREATE TABLE volunteers
     email_address VARCHAR(50) NOT NULL,
     birth_date      DATE        NOT NULL,
     is_student    BOOLEAN     NOT NULL,
-    photo_url     TEXT
+    avatar_url     TEXT
 );
 
 CREATE TABLE organizations
