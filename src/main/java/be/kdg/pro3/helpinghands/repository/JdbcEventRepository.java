@@ -4,8 +4,11 @@ import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.EventCategory;
 import be.kdg.pro3.helpinghands.domain.Status;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,65 +17,99 @@ import java.util.Optional;
 
 @Repository
 @Profile("jdbc")
-public class JdbcEventRepository implements EventRepository{
+public class JdbcEventRepository implements EventRepository {
     private static final List<Event> events = new ArrayList<>();
 
-    static {
-        events.add(new Event("J. Cole: The Fall Off", LocalDate.of(2026, 10, 17), 10, EventCategory.CONCERT, Status.PLANNED, "jcole.svg.url", 1L, "Antwerp"));
-        events.add(new Event("Coldplay: Music of the Spheres", LocalDate.of(2026, 7, 22), 15, EventCategory.CONCERT, Status.PLANNED, "coldplay.svg.url", 2L, "Brussels"));
-        events.add(new Event("Cirque du Soleil: KOOZA", LocalDate.of(2026, 5, 9), 12, EventCategory.CONCERT, Status.PLANNED, "kooza.svg.url", 3L, "Kooza"));
-        events.add(new Event("Cirque du Soleil: Alegria", LocalDate.of(2026, 3, 14), 8, EventCategory.CONCERT, Status.COMPLETED, "alegria.svg.url", 4L, "Brussels"));
-        events.add(new Event("UNICEF Vaccination Drive - Lagos", LocalDate.of(2026, 4, 3), 25, EventCategory.HEALTHCARE, Status.ONGOING, "unicefvax.svg.url", 5L, "Lagos"));
-        events.add(new Event("UNICEF School Supplies Program", LocalDate.of(2026, 9, 1), 20, EventCategory.EDUCATION, Status.PLANNED, "unicefedu.svg.url", 6L, "Tanger"));
-        events.add(new Event("Feeding America Food Bank Drive", LocalDate.of(2026, 1, 20), 30, EventCategory.FOOD_DISTRIBUTION, Status.ONGOING, "feedingamerica.svg.url", 7L, "Houston"));
-        events.add(new Event("WWF Coastal Cleanup - Great Barrier Reef", LocalDate.of(2026, 6, 8), 35, EventCategory.CLEANUP, Status.PLANNED, "wwfcleanup.svg.url", 8L, "Cape Town"));
-        events.add(new Event("KDG Student quiz", LocalDate.of(2026, 12, 2), 5, EventCategory.EDUCATION, Status.PLANNED, "randomkdgphoto.svg.url", 9L, "Antwerp"));
+    private final JdbcClient jdbcClient;
+
+    public JdbcEventRepository(JdbcClient jdbcClient) {
+        this.jdbcClient = jdbcClient;
     }
 
+    private Event mapRow(ResultSet rs, int rowNum) throws SQLException {
+        String categoryStr = rs.getString("category");
+        String statusStr = rs.getString("status");
+        return new Event(
+                rs.getString("title"),
+                rs.getDate("event_date") != null ? rs.getDate("event_date").toLocalDate() : null,
+                rs.getInt("max_volunteers"),
+                categoryStr != null ? EventCategory.valueOf(categoryStr) : null,
+                statusStr != null ? Status.valueOf(statusStr) : null,
+                rs.getString("banner_url"),
+                rs.getLong("id"),
+                rs.getString("location"));
+    }
+
+    @Override
     public void addEvent(Event event) {
-        Long newId = nextId(); // Calculate highest ID + 1
-        Event savedEvent = new Event(event.getTitle(), event.getEventDate(), event.getMaxVolunteers(), event.getCategory(), event.getStatus(), event.getBannerUrl(), newId, event.getLocation());
-        events.add(savedEvent);
+        jdbcClient.sql("""
+                        INSERT INTO events (title, event_date, category, location, status, banner_url, max_volunteers, organization_id)
+                        VALUES (:title, :eventDate, :category, :location, :status, :bannerUrl, :maxVolunteers, :organizationId)
+                        """)
+                .param("title", event.getTitle())
+                .param("eventDate", event.getEventDate())
+                .param("category", event.getCategory() != null ? event.getCategory().toString() : null)
+                .param("location", event.getLocation())
+                .param("status", event.getStatus() != null ? event.getStatus().toString() : null)
+                .param("bannerUrl", event.getBannerUrl())
+                .param("maxVolunteers", event.getMaxVolunteers())
+                .param("organizationId", event.getOrganization().getId())
+                .update();
     }
 
+    @Override
     public List<Event> getAllEvents() {
-        return events.stream().toList();
+        return jdbcClient.sql("""
+                SELECT *
+                FROM events
+                """).query(this::mapRow).stream().toList();
     }
 
     @Override
     public List<Event> getEventsByType(EventCategory category) {
-        return events.stream().filter(event -> event.getCategory() == category).toList();
+        return jdbcClient.sql("""
+        SELECT *
+        FROM EVENTS
+        WHERE CATEGORY = :category
+        """).param("category", category).query(this::mapRow).stream().toList();
     }
 
     @Override
     public List<Event> getEventsByOrg(Long id) {
-        return events.stream()
-                .filter(e -> e.getOrganization() != null)
-                .filter(e -> Objects.equals(e.getOrganization().getId(), id))
-                .toList();
+        return jdbcClient.sql("""
+        SELECT *
+        FROM EVENTS
+        WHERE ORGANIZATION_ID = :id
+        """).param("id", id).query(this::mapRow).stream().toList();
     }
 
     @Override
     public List<Event> getEventsByVolunteer(String choice) {
-        return events.stream()
-                .filter(e -> e.getVolunteers().stream()
-                        .anyMatch(v -> v.getFirstName().equalsIgnoreCase(choice)
-                                || v.getLastName().equalsIgnoreCase(choice)
-                                || v.getFullName().equalsIgnoreCase(choice)))
-                .toList();
+        return jdbcClient.sql("""
+        SELECT e.*
+        FROM events e
+        JOIN event_volunteers ev ON e.event_id = ev.event_id
+        JOIN volunteers v ON ev.volunteer_id = v.volunteer_id
+        WHERE v.first_name IN (:choice) OR v.last_name IN (:choice)
+        """).param("choice", choice).query(this::mapRow).stream().toList();
     }
 
     @Override
     public List<Event> getEventsByDate(LocalDate date) {
-        return events.stream()
-                .filter(e -> date.equals(e.getEventDate()))
-                .toList();
+        return jdbcClient.sql("""
+        SELECT *
+        FROM events
+        WHERE event_date = :date
+        """).param("date", date).query(this::mapRow).stream().toList();
     }
 
     @Override
     public boolean existsById(Long id) {
-        return events.stream()
-                .anyMatch(e -> Objects.equals(e.getId(), id));
+        int count = jdbcClient.sql("SELECT COUNT(*) FROM events WHERE event_id = :id")
+                .param("id", id)
+                .query(Integer.class)
+                .single();
+        return count > 0;
     }
 
     // need this to know that next free ID = highest existing ID + 1
@@ -87,8 +124,11 @@ public class JdbcEventRepository implements EventRepository{
     }
 
     @Override
-    public Optional<Event> findById(Long id){
-        return events.stream()
-                .filter(e -> Objects.equals(e.getId(), id)).findFirst();
+    public Optional<Event> findById(Long id) {
+        return jdbcClient.sql("""
+        SELECT *
+        FROM events
+        WHERE EVENT_ID = :id
+        """).param("id", id).query(this::mapRow).stream().findFirst();
     }
 }
