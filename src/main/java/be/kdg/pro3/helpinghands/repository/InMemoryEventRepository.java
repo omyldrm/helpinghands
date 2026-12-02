@@ -88,7 +88,7 @@ public class InMemoryEventRepository implements EventRepository {
     }
 
     @Override
-    public Optional<Event> findById(Long id){
+    public List<Event> findById(Long id){
         return events.stream()
                 .filter(e -> Objects.equals(e.getId(), id)).findFirst();
     }
