@@ -1,6 +1,7 @@
 package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Volunteer;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -9,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Repository
+@Profile("jdbc")
 public class JdbcVolunteerRepository implements VolunteerRepository{
     private static final List<Volunteer> volunteers = new ArrayList<>();
 

@@ -3,6 +3,7 @@ package be.kdg.pro3.helpinghands.repository;
 import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.EventCategory;
 import be.kdg.pro3.helpinghands.domain.Status;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -12,6 +13,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 @Repository
+@Profile("jdbc")
 public class JdbcEventRepository implements EventRepository{
     private static final List<Event> events = new ArrayList<>();
 
