@@ -2,8 +2,11 @@ package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Volunteer;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,58 +17,78 @@ import java.util.Objects;
 public class JdbcVolunteerRepository implements VolunteerRepository{
     private static final List<Volunteer> volunteers = new ArrayList<>();
 
-    static {
-        volunteers.add(new Volunteer("Omer", "Yildirim", "omer.yildirim@student.kdg.be", LocalDate.of(2005, 6, 24), true, "randomurl1", 1));
-        volunteers.add(new Volunteer("Naz", "Aksinir", "naz.aksinir@student.kdg.be", LocalDate.of(2007, 11, 23), true, "randomurl2", 2));
-        volunteers.add(new Volunteer("Yigit", "Yildirim", "yigit.yildirim@gmail.com", LocalDate.of(2009, 1, 24), true, "randomurl3", 3));
-        volunteers.add(new Volunteer("John", "Doe", "johndoe@gmail.com", LocalDate.of(1967, 2, 14), false, "randomurl4", 4));
-        volunteers.add(new Volunteer("Jane", "Doe", "janedoe@gmail.com", LocalDate.of(1969, 6, 4), false, "randomurl5", 5));
-        volunteers.add(new Volunteer("Victor", "Osimhen", "victorosimhen@gmail.com", LocalDate.of(1997, 4, 22), false, "randomurl6", 6));
+    private final JdbcClient jdbcClient;
+
+    public JdbcVolunteerRepository(JdbcClient jdbcClient) {
+        this.jdbcClient = jdbcClient;
+    }
+
+    // helper so the output is formatted from sql resultset to volunteer object
+    private Volunteer mapRow(ResultSet rs, int rowNum) throws SQLException {
+        return new Volunteer( rs.getString("first_name"),
+                rs.getString("last_name"),
+                rs.getString("email"),
+                rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null,
+                rs.getBoolean("is_student"), rs.getString("avatar_url"), rs.getLong("id") );
     }
 
     public void addVolunteer(Volunteer volunteer) {
-        Long newId = nextId();
-        Volunteer savedVolunteer = new Volunteer(
-                volunteer.getFirstName(),
-                volunteer.getLastName(),
-                volunteer.getEmail(),
-                volunteer.getBirthDate(),
-                volunteer.isStudent(),
-                volunteer.getAvatarUrl(),
-                newId
-        );
-        volunteers.add(savedVolunteer);
+        jdbcClient.sql(""" 
+                INSERT INTO volunteers (first_name, last_name, EMAIL_ADDRESS, birth_date, is_student, avatar_url)
+                VALUES (:firstName, :lastName, :email, :birthDate, :isStudent, :avatarUrl)
+                """)
+                        .param("firstName", volunteer.getFirstName())
+                        .param("lastName", volunteer.getLastName())
+                        .param("email", volunteer.getEmail())
+                        .param("birthDate", volunteer.getBirthDate())
+                        .param("isStudent", volunteer.isStudent())
+                        .param("avatarUrl", volunteer.getAvatarUrl())
+                        .update();
     }
 
     public List<Volunteer> getAllVolunteers() {
-        return volunteers.stream().toList();
-    }
-
-    @Override
-    public List<Volunteer> getVolunteersByEvent(Long id) {
-        return volunteers.stream()
-                .filter(v -> v.getEvents().stream()
-                        .anyMatch(e -> Objects.equals(e.getId(), id)))
-                .toList();
+        return jdbcClient.sql("SELECT * FROM volunteers")
+                .query(this::mapRow)
+                .list();
     }
 
     @Override
     public List<Volunteer> getVolunteersById(Long id) {
-        return volunteers.stream()
-                .filter(v -> Objects.equals(v.getId(), id))
-                .toList();
+        return jdbcClient.sql("SELECT * FROM VOLUNTEERS WHERE VOLUNTEER_ID=:id")
+                .param("id", id)
+                .query(this::mapRow)
+                .list();
+    }
+
+    @Override
+    public List<Volunteer> getVolunteersByEvent(Long id) {
+        return jdbcClient.sql("""
+        SELECT v.*
+        FROM volunteers v
+        JOIN event_volunteers ev ON v.volunteer_id = ev.volunteer_id
+        WHERE ev.event_id = :eventId
+        """)
+                .param("eventId", id)
+                .query(this::mapRow)
+                .list();
+
     }
 
     @Override
     public List<Volunteer> getVolunteersByName(String name) {
-        return volunteers.stream()
-                .filter(v -> v.getFirstName().equalsIgnoreCase(name)
-                        || v.getLastName().equalsIgnoreCase(name)
-                        || v.getFullName().equalsIgnoreCase(name))
-                .toList();
+        return jdbcClient.sql(""" 
+        SELECT *
+        FROM volunteers
+        WHERE LOWER(first_name) = LOWER(:name)
+           OR LOWER(last_name) = LOWER(:name)
+           OR LOWER(CONCAT(first_name, ' ', last_name)) = LOWER(:name)
+        """)
+                .param("name", name)
+                .query(this::mapRow)
+                .list();
     }
 
-    @Override
+    @Override // just a dummy for the repo interface , not gonna actually be used
     public long nextId() {
         return volunteers.stream()
                 .filter(v -> v.getId() != null)
