@@ -95,4 +95,13 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 .max()
                 .orElse(0) + 1;
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        Integer count = jdbcClient.sql("SELECT COUNT(*) FROM volunteers WHERE volunteer_id = :id")
+                .param("id", id)
+                .query(Integer.class)
+                .single();
+        return count > 0;
+    }
 }

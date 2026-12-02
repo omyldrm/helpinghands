@@ -73,4 +73,9 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
                 .max()
                 .orElse(0) + 1;
     }
+
+    @Override
+    public boolean existsById(Long id) {
+        return volunteers.stream() .anyMatch(v -> Objects.equals(v.getId(), id));
+    }
 }
