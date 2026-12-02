@@ -1,4 +1,4 @@
-INSERT INTO volunteers(first_name, last_name, email_address, birthday, is_student, photo_url)
+INSERT INTO volunteers(first_name, last_name, email_address, birth_date, is_student, photo_url)
 VALUES ('Omer',   'Yildirim', 'omer.yildirim@student.kdg.be', DATE '2005-06-24', TRUE,  'randomurl1'),
        ('Naz',    'Aksinir',  'naz.aksinir@student.kdg.be',   DATE '2007-11-23', TRUE,  'randomurl2'),
        ('Yigit',  'Yildirim', 'yigit.yildirim@gmail.com',     DATE '2009-01-24', TRUE,  'randomurl3'),

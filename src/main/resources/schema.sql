@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS event_volunteers;
 DROP TABLE IF EXISTS events;
 DROP TABLE IF EXISTS volunteers;
 DROP TABLE IF EXISTS organizations;
@@ -8,7 +9,7 @@ CREATE TABLE volunteers
     first_name    VARCHAR(15) NOT NULL,
     last_name     VARCHAR(15) NOT NULL,
     email_address VARCHAR(50) NOT NULL,
-    birthday      DATE        NOT NULL,
+    birth_date      DATE        NOT NULL,
     is_student    BOOLEAN     NOT NULL,
     photo_url     TEXT
 );
