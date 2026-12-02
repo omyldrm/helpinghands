@@ -124,11 +124,11 @@ public class JdbcEventRepository implements EventRepository {
     }
 
     @Override
-    public List<Event> findById(Long id) {
+    public Optional<Event> findById(Long id) {
         return jdbcClient.sql("""
         SELECT *
         FROM events
         WHERE EVENT_ID = :id
-        """).param("id", id).query(this::mapRow).stream().toList();
+        """).param("id", id).query(this::mapRow).stream().findFirst();
     }
 }
