@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
 @Profile("collections")
@@ -57,5 +58,12 @@ public class InMemoryOrganizationRepository implements OrganizationRepository {
                 .mapToLong(Organization::getId)
                 .max()
                 .orElse(0) + 1;
+    }
+
+    @Override
+    public Optional<Organization> getOrganizationById(Long id) {
+        return organizations.stream()
+                .filter(o -> Objects.equals(o.getId(), id))
+                .findFirst();
     }
 }

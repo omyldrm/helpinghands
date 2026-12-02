@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
 @Profile("jdbc")
@@ -50,6 +51,14 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
         SELECT *
         FROM ORGANIZATIONS
         """).query(this::mapRow).list();
+    }
+
+    @Override
+    public Optional<Organization> getOrganizationById(Long id){
+        return jdbcClient.sql("SELECT * FROM organizations WHERE organization_id = :id")
+                .param("id", id)
+                .query(this::mapRow)
+                .optional();
     }
 
     @Override
