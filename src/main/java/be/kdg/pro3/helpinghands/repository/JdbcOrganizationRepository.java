@@ -29,7 +29,7 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
                 rs.getDouble("average_rating"),
                 rs.getBoolean("is_verified"),
                 rs.getString("logo_url"),
-                rs.getLong("id") );
+                rs.getLong("organization_id") );
     }
 
     @Override

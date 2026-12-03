@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="|${volunteer.fullName} - #{volunteer.details.title}|">Volunteer Details</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}" defer></script>
+</head>
+<body>
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 th:text="${volunteer.fullName}">Volunteer Name</h1>
+        <a th:href="@{/volunteers}" class="btn btn-outline-secondary">← <span th:text="#{volunteer.details.back}">Back to Volunteers</span></a>
+    </div>
+
+    <div class="card mb-5 shadow-sm">
+        <div class="card-header bg-success text-white">
+            <h5 class="card-title mb-0" th:text="#{volunteer.details.header}">Volunteer Profile</h5>
+        </div>
+        <div class="card-body">
+            <p class="card-text"><strong th:text="#{volunteer.details.id}">ID:</strong> <span th:text="${volunteer.id}">1</span></p>
+            <p class="card-text" th:if="${volunteer.email != null}">
+                <strong th:text="#{volunteer.details.email}">Email:</strong> <span th:text="${volunteer.email}">volunteer@example.com</span>
+            </p>
+        </div>
+    </div>
+
+    <h3 th:text="#{volunteer.details.events}">Signed-Up Events</h3>
+    <div th:if="${#lists.isEmpty(events)}" class="alert alert-info mt-3" th:text="#{volunteer.details.noEvents}">
+        This volunteer is not registered for any events yet.
+    </div>
+
+    <table th:if="${!#lists.isEmpty(events)}" class="table table-striped table-hover mt-3 align-middle">
+        <thead class="table-dark">
+        <tr>
+            <th th:text="#{volunteer.details.table.id}">ID</th>
+            <th th:text="#{volunteer.details.table.name}">Event Name</th>
+            <th th:text="#{volunteer.details.table.category}">Category</th>
+            <th th:text="#{volunteer.details.table.date}">Date</th>
+            <th th:text="#{volunteer.details.table.action}">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="event : ${events}">
+            <td th:text="${event.id}">1</td>
+            <td>
+                <a th:href="@{/events/{id}(id=${event.id})}"
+                   th:text="${event.title}"
+                   class="fw-bold text-decoration-none">Event Title</a>
+            </td>
+            <td th:text="${event.category}">Category</td>
+            <td th:text="${event.eventDate}">2026-12-15</td>
+            <td>
+                <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-sm btn-info text-white" th:text="#{volunteer.details.viewEvent}">View Event</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -35,7 +35,7 @@ public class JdbcEventRepository implements EventRepository {
                 categoryStr != null ? EventCategory.valueOf(categoryStr) : null,
                 statusStr != null ? Status.valueOf(statusStr) : null,
                 rs.getString("banner_url"),
-                rs.getLong("id"),
+                rs.getLong("event_id"),
                 rs.getString("location"));
     }
 
@@ -129,4 +129,5 @@ public class JdbcEventRepository implements EventRepository {
         WHERE EVENT_ID = :id
         """).param("id", id).query(this::mapRow).stream().findFirst();
     }
+
 }

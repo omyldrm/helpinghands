@@ -79,6 +79,6 @@ public class VolunteerController {
 
         model.addAttribute("volunteer", volunteer);
         model.addAttribute("events", events);
-        return "volunteer-detail";
+        return "volunteer-details";
     }
 }

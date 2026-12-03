@@ -26,10 +26,10 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
     private Volunteer mapRow(ResultSet rs, int rowNum) throws SQLException {
         return new Volunteer( rs.getString("first_name"),
                 rs.getString("last_name"),
-                rs.getString("email"),
+                rs.getString("email_address"),
                 rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null,
                 rs.getBoolean("is_student"), rs.getString("avatar_url"),
-                rs.getLong("id") );
+                rs.getLong("volunteer_id") );
     }
 
     public void addVolunteer(Volunteer volunteer) {
@@ -57,7 +57,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
         return jdbcClient.sql("SELECT * FROM VOLUNTEERS WHERE VOLUNTEER_ID=:id")
                 .param("id", id)
                 .query(this::mapRow)
-                .list();
+                .stream().findFirst();
     }
 
     @Override
