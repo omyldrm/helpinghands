@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Scanner;
 
 @Component
@@ -119,7 +120,9 @@ public class Presenter implements CommandLineRunner {
                     case 2 -> {
                         consoleView.showMessage("Give the ID:");
                         long id = readLong();
-                        consoleView.showVolunteers(volunteerService.getVolunteersById(id));
+                        List<Volunteer> volunteers = volunteerService.getVolunteersById(id).stream().toList();
+
+                        consoleView.showVolunteers(volunteers);
                     }
                     case 3 -> {
                         consoleView.showEvents(eventService.getAllEvents());

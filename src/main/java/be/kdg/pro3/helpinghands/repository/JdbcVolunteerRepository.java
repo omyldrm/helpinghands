@@ -9,6 +9,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 @Profile("jdbc")
@@ -52,7 +53,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
     }
 
     @Override
-    public List<Volunteer> getVolunteersById(Long id) {
+    public Optional<Volunteer> getVolunteersById(Long id) {
         return jdbcClient.sql("SELECT * FROM VOLUNTEERS WHERE VOLUNTEER_ID=:id")
                 .param("id", id)
                 .query(this::mapRow)
