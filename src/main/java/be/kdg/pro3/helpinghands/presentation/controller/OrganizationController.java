@@ -1,5 +1,6 @@
 package be.kdg.pro3.helpinghands.presentation.controller;
 
+import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.Organization;
 import be.kdg.pro3.helpinghands.presentation.web.UserSessionHistory;
 import be.kdg.pro3.helpinghands.service.EventService;
@@ -11,10 +12,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/organizations")
@@ -32,14 +32,14 @@ public class OrganizationController {
     }
 
     @GetMapping
-    public String showAllOrganizations(Model model){
+    public String showAllOrganizations(Model model) {
         sessionHistory.addVisit("Organizations Overview");
         model.addAttribute("organizations", organizationService.getAllOrganizations());
         return "organizations";
     }
 
     @GetMapping("/add")
-    public String showOrganizationForm(Model model){
+    public String showOrganizationForm(Model model) {
         sessionHistory.addVisit("Add Organization");
         model.addAttribute("organizationForm", new OrganizationForm());
         return "add-organizations";
@@ -47,7 +47,7 @@ public class OrganizationController {
 
     @PostMapping("/add")
     public String submitOrganizationForm(@Valid @ModelAttribute("organizationForm") OrganizationForm organizationForm,
-                                         BindingResult bindingResult){
+                                         BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             bindingResult.getAllErrors().forEach(error -> logger.warn("Validation error on organization form: {}", error));
             return "add-organizations";
@@ -65,5 +65,17 @@ public class OrganizationController {
         organizationService.addOrganization(newOrganization);
         logger.info("Organization '{}' added successfully", organizationForm.getName());
         return "redirect:/organizations";
+    }
+
+    @GetMapping("/{id}")
+    public String showOrganizationDetail(@PathVariable("id") Long id, Model model) {
+        sessionHistory.addVisit("Organization Details");
+        Organization organization = organizationService.getOrganizationById(id);
+        List<Event> eventList = eventService.getEventsByOrg(id);
+
+        model.addAttribute("organization", organization);
+        model.addAttribute("events", eventList);
+
+        return "organization-details";
     }
 }

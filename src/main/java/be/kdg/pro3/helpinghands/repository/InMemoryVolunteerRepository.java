@@ -8,6 +8,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
 @Profile("collections")
@@ -50,10 +51,9 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
     }
 
     @Override
-    public List<Volunteer> getVolunteersById(Long id) {
+    public Optional<Volunteer> getVolunteersById(Long id) {
         return volunteers.stream()
-                .filter(v -> Objects.equals(v.getId(), id))
-                .toList();
+                .filter(v -> Objects.equals(v.getId(), id)).findFirst();
     }
 
     @Override

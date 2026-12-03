@@ -26,6 +26,7 @@
                 <th th:text="#{organizations.table.rating}">Rating</th>
                 <th th:text="#{organizations.table.verified}">Verified</th>
                 <th th:text="#{organizations.table.numEvents}"># Events</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
@@ -43,6 +44,11 @@
                 <td th:text="${org.getAverageRating()}">4.5</td>
                 <td th:text="${org.isVerified() ? #messages.msg('common.yes') : #messages.msg('common.no')}">Yes</td>
                 <td th:text="${org.getEvents() != null ? org.getEvents().size() : 0}">0</td>
+                <td>
+                    <a th:href="@{/organizations/{id}(id=${org.getId()})}"
+                       class="btn btn-sm btn-outline-secondary"
+                       th:text="#{button.details}">View Details</a>
+                </td>
             </tr>
             </tbody>
         </table>
