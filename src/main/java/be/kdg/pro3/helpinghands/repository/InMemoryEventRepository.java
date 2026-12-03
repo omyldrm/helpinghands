@@ -88,4 +88,8 @@ public class InMemoryEventRepository implements EventRepository {
         return events.stream()
                 .filter(e -> Objects.equals(e.getId(), id)).findFirst();
     }
+
+    @Override public boolean deleteById(Long id) {
+        return events.removeIf(e -> Objects.equals(e.getId(), id));
+    }
 }

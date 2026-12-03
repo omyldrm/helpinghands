@@ -13,4 +13,5 @@ public interface VolunteerRepository {
     List<Volunteer> getVolunteersByEvent(Long id);
     long nextId();
     boolean existsById(Long id);
+    boolean deleteById(Long id);
 }

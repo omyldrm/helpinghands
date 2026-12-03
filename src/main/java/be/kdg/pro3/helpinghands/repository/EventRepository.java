@@ -18,4 +18,5 @@ public interface EventRepository {
     boolean existsById(Long id);
     long nextId();
     Optional<Event> findById(Long id);
+    boolean deleteById(Long id);
 }
