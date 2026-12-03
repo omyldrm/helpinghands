@@ -84,9 +84,9 @@ public class Presenter implements CommandLineRunner {
                     }
                     case 3 -> {
                         // get events by organizations
-                        consoleView.showMessage("What's the name of the volunteer?");
-                        String name = sc.nextLine().trim();
-                        consoleView.showEvents(eventService.getEventsByVolunteer(name));
+                        consoleView.showMessage("Give the volunteer ID:");
+                        long id = readLong();
+                        consoleView.showEvents(eventService.getEventsByVolunteer(id));
                     }
                     case 4 -> {
                         consoleView.showMessage("Enter a date (yyyy-MM-dd):");
