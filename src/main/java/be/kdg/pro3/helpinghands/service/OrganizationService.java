@@ -10,4 +10,5 @@ public interface OrganizationService {
     List<Organization> getAllOrganizations();
     Organization createOrganization(String name, LocalDate foundedDate);
     Organization getOrganizationById(Long id);
+    boolean deleteOrganization(Long id);
 }
