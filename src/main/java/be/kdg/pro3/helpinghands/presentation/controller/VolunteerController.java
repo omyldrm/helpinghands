@@ -81,4 +81,11 @@ public class VolunteerController {
         model.addAttribute("events", events);
         return "volunteer-details";
     }
+
+    @PostMapping("/{id}/delete")
+    public String deleteVolunteer(@PathVariable("id") Long id) {
+        logger.info("Deleting volunteer with id {}", id);
+        volunteerService.deleteVolunteer(id);
+        return "redirect:/events";
+    }
 }

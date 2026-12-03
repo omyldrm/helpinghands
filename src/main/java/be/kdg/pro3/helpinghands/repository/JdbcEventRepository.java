@@ -130,4 +130,11 @@ public class JdbcEventRepository implements EventRepository {
         """).param("id", id).query(this::mapRow).stream().findFirst();
     }
 
+    @Override
+    public boolean deleteById(Long id) {
+        int rowsAffected = jdbcClient.sql("DELETE FROM events WHERE event_id = :id")
+                .param("id", id)
+                .update();
+        return rowsAffected > 0;
+    }
 }

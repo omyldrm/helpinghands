@@ -14,4 +14,5 @@ public interface OrganizationRepository{
     boolean existsById(Long id);
     long nextId();
     Optional<Organization> getOrganizationById(Long id);
+    boolean deleteById(Long id);
 }

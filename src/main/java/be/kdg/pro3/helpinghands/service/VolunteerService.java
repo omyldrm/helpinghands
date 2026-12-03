@@ -13,4 +13,5 @@ public interface VolunteerService {
     Optional<Volunteer> getVolunteersById(Long id);
     List<Volunteer> getVolunteersByEvent(Long id);
     Volunteer createVolunteer(String firstName, String lastName, String email, LocalDate birthDate, boolean isStudent);
+    boolean deleteVolunteer(Long id);
 }

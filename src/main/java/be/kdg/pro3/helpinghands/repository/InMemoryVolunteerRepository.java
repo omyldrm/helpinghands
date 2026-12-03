@@ -78,4 +78,9 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
     public boolean existsById(Long id) {
         return volunteers.stream() .anyMatch(v -> Objects.equals(v.getId(), id));
     }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return volunteers.removeIf(v -> Objects.equals(v.getId(), id));
+    }
 }

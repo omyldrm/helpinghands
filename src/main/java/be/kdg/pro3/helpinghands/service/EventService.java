@@ -17,4 +17,5 @@ public interface EventService {
     Event createEvent(String title, LocalDate date, int maxVolunteers, EventCategory category,
                       Status status, String location, Long organizationId);
     Event getEventById(Long id);
+    boolean deleteEvent(Long id);
 }

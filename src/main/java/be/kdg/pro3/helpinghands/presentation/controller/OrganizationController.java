@@ -78,4 +78,11 @@ public class OrganizationController {
 
         return "organization-details";
     }
+
+    @PostMapping("/{id}/delete")
+    public String deleteOrganization(@PathVariable("id") Long id) {
+        logger.info("Deleting organization with id {}", id);
+        organizationService.deleteOrganization(id);
+        return "redirect:/events";
+    }
 }

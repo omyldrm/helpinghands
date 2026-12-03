@@ -56,4 +56,9 @@ public class DefaultOrganizationService implements OrganizationService {
                 findFirst().
                 orElseThrow(() -> new IllegalArgumentException("No organization found with ID: " + id));
     }
+
+    @Override
+    public boolean deleteOrganization(Long id) {
+        return organizationRepository.deleteById(id);
+    }
 }
