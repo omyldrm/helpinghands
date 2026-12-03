@@ -105,4 +105,12 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 .single();
         return count > 0;
     }
+
+    @Override
+    public boolean deleteById(Long id) {
+        int rowsAffected = jdbcClient.sql("DELETE FROM VOLUNTEERS WHERE VOLUNTEER_ID = :id")
+                .param("id", id)
+                .update();
+        return rowsAffected > 0;
+    }
 }

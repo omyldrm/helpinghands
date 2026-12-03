@@ -74,4 +74,9 @@ public class DefaultVolunteerService implements VolunteerService {
         }
         return volunteerRepository.getVolunteersByEvent(id);
     }
+
+    @Override
+    public boolean deleteVolunteer(Long id) {
+        return volunteerRepository.deleteById(id);
+    }
 }
