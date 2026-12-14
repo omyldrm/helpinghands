@@ -1,7 +1,7 @@
 body {
     font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f8f9fa;
+    margin: 0;
+    background-color: #F9F6EE;
     color: #333;
 }
 
@@ -19,4 +19,12 @@ th, td {
 
 th {
     background-color: #e9ecef;
+}
+
+.navbar[data-bs-theme="dark"] {
+    --bs-navbar-color: #fff;
+    --bs-navbar-hover-color: rgba(255, 255, 255, 0.75);
+    --bs-navbar-active-color: #fff;
+    --bs-navbar-brand-color: #fff;
+    --bs-navbar-brand-hover-color: #fff;
 }
