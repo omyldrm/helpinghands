@@ -94,7 +94,7 @@ public class DefaultEventService implements EventService{
     }
 
     @Override
-    public Event getEventById(Long id) {
+    public Optional<Event> getEventById(Long id) {
         return eventRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Event not found with ID: " + id));
     }
 }

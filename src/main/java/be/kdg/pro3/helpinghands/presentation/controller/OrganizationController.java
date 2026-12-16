@@ -2,6 +2,7 @@ package be.kdg.pro3.helpinghands.presentation.controller;
 
 import be.kdg.pro3.helpinghands.domain.Organization;
 import be.kdg.pro3.helpinghands.presentation.web.UserSessionHistory;
+import be.kdg.pro3.helpinghands.service.EventService;
 import be.kdg.pro3.helpinghands.service.OrganizationService;
 import be.kdg.pro3.helpinghands.presentation.web.OrganizationForm;
 import jakarta.validation.Valid;
@@ -21,10 +22,12 @@ public class OrganizationController {
     private static final Logger logger = LoggerFactory.getLogger(OrganizationController.class);
 
     private final OrganizationService organizationService;
+    private final EventService eventService;
     private final UserSessionHistory sessionHistory;
 
-    public OrganizationController(OrganizationService organizationService, UserSessionHistory sessionHistory) {
+    public OrganizationController(OrganizationService organizationService, EventService eventService, UserSessionHistory sessionHistory) {
         this.organizationService = organizationService;
+        this.eventService = eventService;
         this.sessionHistory = sessionHistory;
     }
 
