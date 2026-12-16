@@ -1,6 +1,7 @@
 package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Volunteer;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
@@ -9,6 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 @Repository
+@Profile("collections")
 public class InMemoryVolunteerRepository implements VolunteerRepository {
     private static final List<Volunteer> volunteers = new ArrayList<>();
 
@@ -70,5 +72,10 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
                 .mapToLong(Volunteer::getId)
                 .max()
                 .orElse(0) + 1;
+    }
+
+    @Override
+    public boolean existsById(Long id) {
+        return volunteers.stream() .anyMatch(v -> Objects.equals(v.getId(), id));
     }
 }
