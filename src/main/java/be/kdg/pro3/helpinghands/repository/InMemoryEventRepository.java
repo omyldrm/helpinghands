@@ -2,16 +2,18 @@ package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.EventCategory;
-import be.kdg.pro3.helpinghands.domain.Organization;
 import be.kdg.pro3.helpinghands.domain.Status;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
+@Profile("collections")
 public class InMemoryEventRepository implements EventRepository {
     private static final List<Event> events = new ArrayList<>();
 
@@ -28,10 +30,12 @@ public class InMemoryEventRepository implements EventRepository {
     }
 
     public void addEvent(Event event) {
-        events.add(event);
+        Long newId = nextId(); // Calculate highest ID + 1
+        Event savedEvent = new Event(event.getTitle(), event.getEventDate(), event.getMaxVolunteers(), event.getCategory(), event.getStatus(), event.getBannerUrl(), newId, event.getLocation());
+        events.add(savedEvent);
     }
 
-    public List<Event> getAllEvents(){
+    public List<Event> getAllEvents() {
         return events.stream().toList();
     }
 
@@ -49,12 +53,9 @@ public class InMemoryEventRepository implements EventRepository {
     }
 
     @Override
-    public List<Event> getEventsByVolunteer(String choice) {
+    public List<Event> getEventsByVolunteer(Long volunteerId) {
         return events.stream()
-                .filter(e -> e.getVolunteers().stream()
-                        .anyMatch(v -> v.getFirstName().equalsIgnoreCase(choice)
-                                || v.getLastName().equalsIgnoreCase(choice)
-                                || v.getFullName().equalsIgnoreCase(choice)))
+                .filter(e -> e.getVolunteers() != null && e.getVolunteers().stream().anyMatch(v -> Objects.equals(v.getId(), volunteerId)))
                 .toList();
     }
 
@@ -79,6 +80,17 @@ public class InMemoryEventRepository implements EventRepository {
                 .mapToLong(Event::getId)
                 .max()
                 .orElse(0) + 1;
-                // skips events without an ID, turns the rest into numbers, takes the max and adds 1
+        // skips events without an ID, turns the rest into numbers, takes the max and adds 1
+    }
+
+    @Override
+    public Optional<Event> findById(Long id){
+        return events.stream()
+                .filter(e -> Objects.equals(e.getId(), id)).findFirst();
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return events.removeIf(e -> Objects.equals(e.getId(), id));
     }
 }

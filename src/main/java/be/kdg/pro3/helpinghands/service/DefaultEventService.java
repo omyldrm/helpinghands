@@ -27,9 +27,6 @@ public class DefaultEventService implements EventService{
         if (event == null) {
             throw new IllegalArgumentException("Event can't be empty.");
         }
-        if (event.getId() == null || eventRepository.existsById(event.getId())) {
-            throw new IllegalArgumentException("An event needs a unique ID.");
-        }
         if (event.getTitle() == null || event.getTitle().isBlank()) {
             throw new IllegalArgumentException("An event needs a title.");
         }
@@ -81,11 +78,11 @@ public class DefaultEventService implements EventService{
     }
 
     @Override
-    public List<Event> getEventsByVolunteer(String choice) {
-        if (choice == null || choice.isBlank()) {
-            throw new IllegalArgumentException("Name can't be empty.");
+    public List<Event> getEventsByVolunteer(Long volunteerId) {
+        if (volunteerId == null) {
+            throw new IllegalArgumentException("Volunteer ID can't be null.");
         }
-        return eventRepository.getEventsByVolunteer(choice.trim());
+        return eventRepository.getEventsByVolunteer(volunteerId);
     }
 
     @Override
@@ -94,5 +91,15 @@ public class DefaultEventService implements EventService{
             throw new IllegalArgumentException("No organization found with ID " + id + ".");
         }
         return eventRepository.getEventsByOrg(id);
+    }
+
+    @Override
+    public Event getEventById(Long id) {
+        return eventRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Event not found with ID: " + id));
+    }
+
+    @Override
+    public boolean deleteEvent(Long id) {
+        return eventRepository.deleteById(id);
     }
 }

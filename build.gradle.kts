@@ -12,8 +12,16 @@ repositories {
 }
 
 dependencies {
-    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
+    implementation("org.webjars:bootstrap:5.3.8")
+    implementation("org.webjars:webjars-locator-lite:1.1.5")
+    implementation("org.webjars.npm:bootstrap-icons:1.13.2")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation ("org.springframework.boot:spring-boot-starter-jdbc")
+    runtimeOnly ("com.h2database:h2")
 }
 
 tasks.withType<Test> {
@@ -22,4 +30,5 @@ tasks.withType<Test> {
 
 tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
     standardInput = System.`in`
+    sourceResources(sourceSets.main.get())
 }

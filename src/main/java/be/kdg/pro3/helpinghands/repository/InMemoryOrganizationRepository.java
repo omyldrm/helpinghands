@@ -1,14 +1,17 @@
 package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Organization;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 @Repository
+@Profile("collections")
 public class InMemoryOrganizationRepository implements OrganizationRepository {
     private static final List<Organization> organizations = new ArrayList<>();
 
@@ -23,7 +26,18 @@ public class InMemoryOrganizationRepository implements OrganizationRepository {
 
     @Override
     public void addOrganization(Organization organization) {
-        organizations.add(organization);
+        Long newId = nextId();
+
+        Organization savedOrg = new Organization(
+                organization.getName(),
+                organization.getFoundedDate(),
+                organization.getAverageRating(),
+                organization.isVerified(),
+                organization.getLogoUrl(),
+                newId
+        );
+
+        organizations.add(savedOrg);
     }
 
     @Override
@@ -44,5 +58,17 @@ public class InMemoryOrganizationRepository implements OrganizationRepository {
                 .mapToLong(Organization::getId)
                 .max()
                 .orElse(0) + 1;
+    }
+
+    @Override
+    public Optional<Organization> getOrganizationById(Long id) {
+        return organizations.stream()
+                .filter(o -> Objects.equals(o.getId(), id))
+                .findFirst();
+    }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return organizations.removeIf(o -> Objects.equals(o.getId(), id));
     }
 }

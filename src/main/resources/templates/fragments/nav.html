@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Navbar fragment</title>
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-dark border-bottom bg-black" data-bs-theme="dark"
+     style="--bs-navbar-color: #fff; --bs-navbar-hover-color: rgba(255, 255, 255, 0.75); --bs-navbar-active-color: #fff; --bs-navbar-brand-color: #fff; --bs-navbar-brand-hover-color: #fff;">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}" th:text="#{nav.brand}">Helping Hands</a>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link text-decoration-underline" th:href="@{/events}" th:text="#{nav.events}">Events</a>
+            <a class="nav-link text-decoration-underline" th:href="@{/organizations}" th:text="#{nav.organizations}">Organizations</a>
+            <a class="nav-link text-decoration-underline" th:href="@{/volunteers}" th:text="#{nav.volunteers}">Volunteers</a>
+            <a class="nav-link text-decoration-underline" th:href="@{/history}" th:text="#{nav.history}">Session History</a>
+        </div>
+        <div class="navbar-nav flex-row gap-2">
+            <a class="nav-link border border-secondary rounded px-2" th:href="@{/(lang=en)}">EN</a>
+            <a class="nav-link border border-secondary rounded px-2" th:href="@{/(lang=nl)}">NL</a>
+            <a class="nav-link border border-secondary rounded px-2" th:href="@{/(lang=fr)}">FR</a>
+            <a class="nav-link border border-secondary rounded px-2" th:href="@{/(lang=de)}">DE</a>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

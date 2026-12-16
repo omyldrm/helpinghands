@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class DefaultOrganizationService implements OrganizationService {
@@ -20,15 +21,10 @@ public class DefaultOrganizationService implements OrganizationService {
         if (organization == null) {
             throw new IllegalArgumentException("Organization can't be empty.");
         }
-        if (organization.getId() == null) {
-            throw new IllegalArgumentException("An organization needs an ID.");
-        }
-        if (organizationRepository.existsById(organization.getId())) {
-            throw new IllegalArgumentException("An organization with ID " + organization.getId() + " already exists.");
-        }
         if (organization.getName() == null || organization.getName().isBlank()) {
             throw new IllegalArgumentException("An organization needs a name.");
         }
+
         if (organization.getFoundedDate() != null && organization.getFoundedDate().isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("The founding date can't be in the future.");
         }
@@ -48,5 +44,21 @@ public class DefaultOrganizationService implements OrganizationService {
     @Override
     public List<Organization> getAllOrganizations() {
         return organizationRepository.getAllOrganizations();
+    }
+
+    @Override
+    public Organization getOrganizationById(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("Organization ID can't be null.");
+        }
+        return organizationRepository.getAllOrganizations().stream()
+                .filter(org -> Objects.equals(org.getId(), id)).
+                findFirst().
+                orElseThrow(() -> new IllegalArgumentException("No organization found with ID: " + id));
+    }
+
+    @Override
+    public boolean deleteOrganization(Long id) {
+        return organizationRepository.deleteById(id);
     }
 }
