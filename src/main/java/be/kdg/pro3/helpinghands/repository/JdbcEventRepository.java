@@ -12,7 +12,6 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 @Repository
@@ -36,7 +35,7 @@ public class JdbcEventRepository implements EventRepository {
                 categoryStr != null ? EventCategory.valueOf(categoryStr) : null,
                 statusStr != null ? Status.valueOf(statusStr) : null,
                 rs.getString("banner_url"),
-                rs.getLong("id"),
+                rs.getLong("event_id"),
                 rs.getString("location"));
     }
 
@@ -84,14 +83,13 @@ public class JdbcEventRepository implements EventRepository {
     }
 
     @Override
-    public List<Event> getEventsByVolunteer(String choice) {
+    public List<Event> getEventsByVolunteer(Long volunteerId) {
         return jdbcClient.sql("""
         SELECT e.*
         FROM events e
         JOIN event_volunteers ev ON e.event_id = ev.event_id
-        JOIN volunteers v ON ev.volunteer_id = v.volunteer_id
-        WHERE v.first_name IN (:choice) OR v.last_name IN (:choice)
-        """).param("choice", choice).query(this::mapRow).stream().toList();
+        WHERE ev.volunteer_id = :volunteerId
+        """).param("volunteerId", volunteerId) .query(this::mapRow) .list();
     }
 
     @Override
@@ -131,4 +129,5 @@ public class JdbcEventRepository implements EventRepository {
         WHERE EVENT_ID = :id
         """).param("id", id).query(this::mapRow).stream().findFirst();
     }
+
 }

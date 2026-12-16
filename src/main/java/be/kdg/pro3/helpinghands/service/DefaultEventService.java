@@ -78,11 +78,11 @@ public class DefaultEventService implements EventService{
     }
 
     @Override
-    public List<Event> getEventsByVolunteer(String choice) {
-        if (choice == null || choice.isBlank()) {
-            throw new IllegalArgumentException("Name can't be empty.");
+    public List<Event> getEventsByVolunteer(Long volunteerId) {
+        if (volunteerId == null) {
+            throw new IllegalArgumentException("Volunteer ID can't be null.");
         }
-        return eventRepository.getEventsByVolunteer(choice.trim());
+        return eventRepository.getEventsByVolunteer(volunteerId);
     }
 
     @Override
@@ -94,7 +94,7 @@ public class DefaultEventService implements EventService{
     }
 
     @Override
-    public Optional<Event> getEventById(Long id) {
+    public Event getEventById(Long id) {
         return eventRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Event not found with ID: " + id));
     }
 }

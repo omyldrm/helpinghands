@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DefaultVolunteerService implements VolunteerService {
@@ -59,7 +60,7 @@ public class DefaultVolunteerService implements VolunteerService {
     }
 
     @Override
-    public List<Volunteer> getVolunteersById(Long id) {
+    public Optional<Volunteer> getVolunteersById(Long id) {
         if (id == null) {
             throw new IllegalArgumentException("Give an ID.");
         }

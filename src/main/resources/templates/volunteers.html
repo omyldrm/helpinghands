@@ -25,6 +25,7 @@
                 <th th:text="#{volunteers.table.email}">Email</th>
                 <th th:text="#{volunteers.table.birthdate}">Birth Date</th>
                 <th th:text="#{volunteers.table.student}">Student</th>
+                <th></th>
             </tr>
             </thead>
             <tbody>
@@ -36,6 +37,11 @@
                 <td th:text="${volunteer.getEmail()}">Email Address</td>
                 <td th:text="${volunteer.getBirthDate()}">2000-01-01</td>
                 <td th:text="${volunteer.isStudent() ? #messages.msg('common.yes') : #messages.msg('common.no')}">Yes</td>
+                <td>
+                    <a th:href="@{/volunteers/{id}(id=${volunteer.getId()})}"
+                       class="btn btn-sm btn-outline-secondary"
+                       th:text="#{button.details}">View Details</a>
+                </td>
             </tr>
             </tbody>
         </table>

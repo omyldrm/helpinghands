@@ -12,7 +12,7 @@ public interface EventService {
     List<Event> getAllEvents();
     List<Event> getEventsByType(EventCategory category);
     List<Event> getEventsByOrg(Long id);
-    List<Event> getEventsByVolunteer(String choice);
+    List<Event> getEventsByVolunteer(Long volunteerId);
     List<Event> getEventsByDate(LocalDate date);
     Event createEvent(String title, LocalDate date, int maxVolunteers, EventCategory category,
                       Status status, String location, Long organizationId);

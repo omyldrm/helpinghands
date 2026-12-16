@@ -2,7 +2,6 @@ package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.EventCategory;
-import be.kdg.pro3.helpinghands.domain.Organization;
 import be.kdg.pro3.helpinghands.domain.Status;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
@@ -54,12 +53,9 @@ public class InMemoryEventRepository implements EventRepository {
     }
 
     @Override
-    public List<Event> getEventsByVolunteer(String choice) {
+    public List<Event> getEventsByVolunteer(Long volunteerId) {
         return events.stream()
-                .filter(e -> e.getVolunteers().stream()
-                        .anyMatch(v -> v.getFirstName().equalsIgnoreCase(choice)
-                                || v.getLastName().equalsIgnoreCase(choice)
-                                || v.getFullName().equalsIgnoreCase(choice)))
+                .filter(e -> e.getVolunteers() != null && e.getVolunteers().stream().anyMatch(v -> Objects.equals(v.getId(), volunteerId)))
                 .toList();
     }
 

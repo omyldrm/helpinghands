@@ -1,19 +1,22 @@
 package be.kdg.pro3.helpinghands.presentation.controller;
 
+import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.Volunteer;
 import be.kdg.pro3.helpinghands.presentation.web.UserSessionHistory;
+import be.kdg.pro3.helpinghands.service.EventService;
 import be.kdg.pro3.helpinghands.service.VolunteerService;
 import be.kdg.pro3.helpinghands.presentation.web.VolunteerForm;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
 
 @Controller
 @RequestMapping("/volunteers")
@@ -22,10 +25,12 @@ public class VolunteerController {
 
     private final VolunteerService volunteerService;
     private final UserSessionHistory sessionHistory;
+    private final EventService eventService;
 
-    public VolunteerController(VolunteerService volunteerService, UserSessionHistory sessionHistory) {
+    public VolunteerController(VolunteerService volunteerService, UserSessionHistory sessionHistory, EventService eventService) {
         this.volunteerService = volunteerService;
         this.sessionHistory = sessionHistory;
+        this.eventService = eventService;
     }
 
     @GetMapping
@@ -63,5 +68,17 @@ public class VolunteerController {
         volunteerService.addVolunteer(volunteer);
         logger.info("Volunteer '{} {}' added successfully", volunteerForm.getFirstName(), volunteerForm.getLastName());
         return "redirect:/volunteers";
+    }
+
+    @GetMapping("/{id}")
+    public String showVolunteerDetail(@PathVariable("id") Long id, Model model) {
+        sessionHistory.addVisit("Volunteer Details");
+        Volunteer volunteer = volunteerService.getVolunteersById(id).orElseThrow(()
+                -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Volunteer not found"));
+        List<Event> events = eventService.getEventsByVolunteer(id);
+
+        model.addAttribute("volunteer", volunteer);
+        model.addAttribute("events", events);
+        return "volunteer-details";
     }
 }
