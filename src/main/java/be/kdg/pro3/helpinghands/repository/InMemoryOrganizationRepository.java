@@ -66,4 +66,9 @@ public class InMemoryOrganizationRepository implements OrganizationRepository {
                 .filter(o -> Objects.equals(o.getId(), id))
                 .findFirst();
     }
+
+    @Override
+    public boolean deleteById(Long id) {
+        return organizations.removeIf(o -> Objects.equals(o.getId(), id));
+    }
 }

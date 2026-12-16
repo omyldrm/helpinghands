@@ -79,4 +79,11 @@ public class EventController {
         model.addAttribute("event", event);
         return "event-details";
     }
+
+    @PostMapping("/{id}/delete")
+    public String deleteEvent(@PathVariable("id") Long id) {
+        logger.info("Deleting event with id {}", id);
+        eventService.deleteEvent(id);
+        return "redirect:/events";
+    }
 }

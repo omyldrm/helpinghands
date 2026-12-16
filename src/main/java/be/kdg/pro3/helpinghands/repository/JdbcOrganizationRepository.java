@@ -78,4 +78,12 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
                 .max()
                 .orElse(0) + 1;
     }
+
+    @Override
+    public boolean deleteById(Long id) {
+        int rowsAffected = jdbcClient.sql("DELETE FROM organizations WHERE ORGANIZATION_ID = :id")
+                .param("id", id)
+                .update();
+        return rowsAffected > 0;
+    }
 }
