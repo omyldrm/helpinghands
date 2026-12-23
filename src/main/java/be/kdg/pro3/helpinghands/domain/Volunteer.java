@@ -37,7 +37,7 @@ public class Volunteer {
     @ManyToMany(mappedBy = "VOLUNTEERS")
     private List<Event> events = new ArrayList<>();
 
-    public Volunteer() {
+    protected Volunteer() {
     }
 
     public Volunteer(String firstName, String lastName, String email,

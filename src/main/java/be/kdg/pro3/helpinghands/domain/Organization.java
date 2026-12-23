@@ -34,7 +34,7 @@ public class Organization {
     @OneToMany(mappedBy = "organization", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Event> events = new ArrayList<>();
 
-    public Organization() {
+    protected Organization() {
     }
 
     public Organization(String name, LocalDate foundedDate, double averageRating,

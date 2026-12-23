@@ -51,7 +51,7 @@ public class Event {
             inverseJoinColumns = @JoinColumn(name = "VOLUNTEER_ID") )
     private List<Volunteer> volunteers = new ArrayList<>();
 
-    public Event() {
+    protected Event() {
     }
 
     public Event(String title, LocalDate eventDate, int maxVolunteers, EventCategory category, Status status, String bannerUrl, String location) {

@@ -30,7 +30,7 @@ public class InMemoryEventRepository implements EventRepository {
     }
 
     public void addEvent(Event event) {
-        // Calculate highest ID + 1
+        // Calculate the highest ID + 1
         Event savedEvent = new Event(event.getTitle(), event.getEventDate(), event.getMaxVolunteers(), event.getCategory(), event.getStatus(), event.getBannerUrl(), event.getLocation());
         events.add(savedEvent);
     }
