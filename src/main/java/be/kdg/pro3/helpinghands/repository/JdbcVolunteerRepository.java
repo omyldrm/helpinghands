@@ -28,8 +28,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 rs.getString("last_name"),
                 rs.getString("email_address"),
                 rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null,
-                rs.getBoolean("is_student"), rs.getString("avatar_url"),
-                rs.getLong("volunteer_id") );
+                rs.getBoolean("is_student"), rs.getString("avatar_url"));
     }
 
     public void addVolunteer(Volunteer volunteer) {

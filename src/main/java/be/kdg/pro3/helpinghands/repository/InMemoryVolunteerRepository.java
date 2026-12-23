@@ -16,12 +16,12 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
     private static final List<Volunteer> volunteers = new ArrayList<>();
 
     static {
-        volunteers.add(new Volunteer("Omer", "Yildirim", "omer.yildirim@student.kdg.be", LocalDate.of(2005, 6, 24), true, "randomurl1", 1));
-        volunteers.add(new Volunteer("Naz", "Aksinir", "naz.aksinir@student.kdg.be", LocalDate.of(2007, 11, 23), true, "randomurl2", 2));
-        volunteers.add(new Volunteer("Yigit", "Yildirim", "yigit.yildirim@gmail.com", LocalDate.of(2009, 1, 24), true, "randomurl3", 3));
-        volunteers.add(new Volunteer("John", "Doe", "johndoe@gmail.com", LocalDate.of(1967, 2, 14), false, "randomurl4", 4));
-        volunteers.add(new Volunteer("Jane", "Doe", "janedoe@gmail.com", LocalDate.of(1969, 6, 4), false, "randomurl5", 5));
-        volunteers.add(new Volunteer("Victor", "Osimhen", "victorosimhen@gmail.com", LocalDate.of(1997, 4, 22), false, "randomurl6", 6));
+        volunteers.add(new Volunteer("Omer", "Yildirim", "omer.yildirim@student.kdg.be", LocalDate.of(2005, 6, 24), true, "randomurl1"));
+        volunteers.add(new Volunteer("Naz", "Aksinir", "naz.aksinir@student.kdg.be", LocalDate.of(2007, 11, 23), true, "randomurl2"));
+        volunteers.add(new Volunteer("Yigit", "Yildirim", "yigit.yildirim@gmail.com", LocalDate.of(2009, 1, 24), true, "randomurl3"));
+        volunteers.add(new Volunteer("John", "Doe", "johndoe@gmail.com", LocalDate.of(1967, 2, 14), false, "randomurl4"));
+        volunteers.add(new Volunteer("Jane", "Doe", "janedoe@gmail.com", LocalDate.of(1969, 6, 4), false, "randomurl5"));
+        volunteers.add(new Volunteer("Victor", "Osimhen", "victorosimhen@gmail.com", LocalDate.of(1997, 4, 22), false, "randomurl6"));
     }
 
     public void addVolunteer(Volunteer volunteer) {
@@ -32,8 +32,7 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
                 volunteer.getEmail(),
                 volunteer.getBirthDate(),
                 volunteer.isStudent(),
-                volunteer.getAvatarUrl(),
-                newId
+                volunteer.getAvatarUrl()
         );
         volunteers.add(savedVolunteer);
     }
@@ -65,6 +64,7 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
                 .toList();
     }
 
+    /*
     @Override
     public long nextId() {
         return volunteers.stream()
@@ -73,6 +73,7 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
                 .max()
                 .orElse(0) + 1;
     }
+     */
 
     @Override
     public boolean existsById(Long id) {

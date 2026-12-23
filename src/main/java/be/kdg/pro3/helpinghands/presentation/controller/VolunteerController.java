@@ -62,8 +62,7 @@ public class VolunteerController {
                 volunteerForm.getEmail(),
                 volunteerForm.getBirthDate(),
                 volunteerForm.isStudent(),
-                volunteerForm.getAvatarUrl(),
-                0
+                volunteerForm.getAvatarUrl()
         );
         volunteerService.addVolunteer(volunteer);
         logger.info("Volunteer '{} {}' added successfully", volunteerForm.getFirstName(), volunteerForm.getLastName());

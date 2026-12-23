@@ -8,7 +8,7 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "VOLUNTEERS" )
+@Table(name = "VOLUNTEERS")
 public class Volunteer {
 
     @Id
@@ -41,14 +41,13 @@ public class Volunteer {
     }
 
     public Volunteer(String firstName, String lastName, String email,
-                     LocalDate birthDate, boolean isStudent, String avatarUrl, long id) {
+                     LocalDate birthDate, boolean isStudent, String avatarUrl) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.birthDate = birthDate;
         this.isStudent = isStudent;
         this.avatarUrl = avatarUrl;
-        this.id = id;
     }
 
     // M:N — connect this volunteer to an event (sets both sides)
