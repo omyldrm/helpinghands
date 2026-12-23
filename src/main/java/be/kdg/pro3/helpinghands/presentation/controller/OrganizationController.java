@@ -59,8 +59,7 @@ public class OrganizationController {
                 organizationForm.getFoundedDate(),
                 organizationForm.getAverageRating(),
                 organizationForm.isVerified(),
-                organizationForm.getLogoUrl(),
-                null
+                organizationForm.getLogoUrl()
         );
         organizationService.addOrganization(newOrganization);
         logger.info("Organization '{}' added successfully", organizationForm.getName());

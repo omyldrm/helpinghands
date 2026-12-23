@@ -25,7 +25,6 @@ public class InMemoryVolunteerRepository implements VolunteerRepository {
     }
 
     public void addVolunteer(Volunteer volunteer) {
-        Long newId = nextId();
         Volunteer savedVolunteer = new Volunteer(
                 volunteer.getFirstName(),
                 volunteer.getLastName(),

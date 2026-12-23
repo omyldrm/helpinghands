@@ -14,7 +14,7 @@ import java.util.Optional;
 @Repository
 @Profile("jdbc")
 public class JdbcOrganizationRepository implements OrganizationRepository {
-    private static final List<Organization> organizations = new ArrayList<>();
+    // private static final List<Organization> organizations = new ArrayList<>();
 
     private final JdbcClient jdbcClient;
 
@@ -28,8 +28,8 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
                 rs.getDate("founded_date") != null ? rs.getDate("founded_date").toLocalDate() : null,
                 rs.getDouble("average_rating"),
                 rs.getBoolean("is_verified"),
-                rs.getString("logo_url"),
-                rs.getLong("organization_id") );
+                rs.getString("logo_url")
+        );
     }
 
     @Override
@@ -70,6 +70,7 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
     }
 
 
+    /*
     @Override // dummy
     public long nextId() {
         return organizations.stream()
@@ -78,6 +79,7 @@ public class JdbcOrganizationRepository implements OrganizationRepository {
                 .max()
                 .orElse(0) + 1;
     }
+     */
 
     @Override
     public boolean deleteById(Long id) {

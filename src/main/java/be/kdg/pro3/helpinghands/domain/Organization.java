@@ -38,13 +38,12 @@ public class Organization {
     }
 
     public Organization(String name, LocalDate foundedDate, double averageRating,
-                        boolean isVerified, String logoUrl, Long id) {
+                        boolean isVerified, String logoUrl) {
         this.name = name;
         this.foundedDate = foundedDate;
         this.averageRating = averageRating;
         this.isVerified = isVerified;
         this.logoUrl = logoUrl;
-        this.id = id;
     }
 
     // 1:N — add an Event to this Organization (sets both sides)
