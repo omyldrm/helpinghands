@@ -117,9 +117,6 @@ public class Event {
 
     @Override
     public String toString() {
-        return String.format("Event #%d: %s | %s | %s | %s | org: %s | volunteers: %d/%d \n",
-                id, title, eventDate, category, status,
-                organization != null ? organization.getName() : "none",
-                volunteers.size(), maxVolunteers);
+        return String.format("Event #%d: %s | %s | %s | %s | max: %d", id, title, eventDate, category, status, maxVolunteers);
     }
 }

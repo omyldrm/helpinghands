@@ -1,17 +1,37 @@
 package be.kdg.pro3.helpinghands.domain;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+
+@Entity
+@Table(name = "ORGANIZATIONS")
 public class Organization {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "ORGANIZATION_ID")
     private Long id;
+
+    @Column(name = "NAME")
     private String name;
+
+    @Column(name = "FOUNDED_DATE")
     private LocalDate foundedDate;
+
+    @Column(name = "AVERAGE_RATING")
     private double averageRating;
+
+    @Column(name = "IS_VERIFIED")
     private boolean isVerified;
+
+    @Column(name = "LOGO_URL")
     private String logoUrl;
 
+    @OneToMany(mappedBy = "organization", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Event> events = new ArrayList<>();
 
     public Organization() {

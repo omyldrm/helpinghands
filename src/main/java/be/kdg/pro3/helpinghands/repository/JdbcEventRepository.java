@@ -35,7 +35,6 @@ public class JdbcEventRepository implements EventRepository {
                 categoryStr != null ? EventCategory.valueOf(categoryStr) : null,
                 statusStr != null ? Status.valueOf(statusStr) : null,
                 rs.getString("banner_url"),
-                rs.getLong("event_id"),
                 rs.getString("location"));
     }
 
