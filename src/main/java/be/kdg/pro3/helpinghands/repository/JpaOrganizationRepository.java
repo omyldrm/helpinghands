@@ -1,16 +1,17 @@
 package be.kdg.pro3.helpinghands.repository;
 
 import be.kdg.pro3.helpinghands.domain.Organization;
-import be.kdg.pro3.helpinghands.domain.Volunteer;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Slf4j
 @Repository
 @Profile("jpa")
 public class JpaOrganizationRepository implements OrganizationRepository {
@@ -36,10 +37,7 @@ public class JpaOrganizationRepository implements OrganizationRepository {
 
     @Override
     public boolean existsById(Long id) {
-        Long count = em.createQuery( "SELECT COUNT(o) FROM Organization o WHERE o.id = :id", Long.class)
-                .setParameter("id", id)
-                .getSingleResult();
-        return count > 0;
+        return em.find(Organization.class, id) != null;
     }
 
     @Override
@@ -48,8 +46,10 @@ public class JpaOrganizationRepository implements OrganizationRepository {
         Organization org = em.find(Organization.class, id);
         if (org != null) {
             em.remove(org);
+            log.info("Organization with id {} removed successfully", id);
             return true;
         }
+        log.warn("Failed to remove organization: no organization found with id {}", id);
         return false;
     }
 }
