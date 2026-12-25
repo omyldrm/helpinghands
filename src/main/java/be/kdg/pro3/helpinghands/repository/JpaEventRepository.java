@@ -4,6 +4,7 @@ package be.kdg.pro3.helpinghands.repository;
 import be.kdg.pro3.helpinghands.domain.Event;
 import be.kdg.pro3.helpinghands.domain.EventCategory;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Profile;
@@ -18,7 +19,8 @@ import java.util.Optional;
 @Profile("jpa")
 public class JpaEventRepository implements EventRepository {
 
-    EntityManager em;
+    @PersistenceContext
+    private EntityManager em;
 
     @Override
     @Transactional
