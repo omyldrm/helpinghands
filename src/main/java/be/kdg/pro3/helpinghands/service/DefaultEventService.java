@@ -50,7 +50,7 @@ public class DefaultEventService implements EventService{
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("No organization found with ID " + organizationId + "."));
 
-        Event event = new Event(title, date, maxVolunteers, category, status, null, eventRepository.nextId(), location);
+        Event event = new Event(title, date, maxVolunteers, category, status, null, location);
         addEvent(event);
         organization.addEvent(event);
         return event;

@@ -64,9 +64,9 @@ public class EventController {
                 eventForm.getCategory(),
                 eventForm.getStatus(),
                 eventForm.getBannerUrl(),
-                null,
                 eventForm.getLocation());
         eventService.addEvent(newEvent);
+        newEvent.setOrganization(organization);
         logger.info("Event '{}' added successfully", eventForm.getTitle());
         return "redirect:/events";
     }
