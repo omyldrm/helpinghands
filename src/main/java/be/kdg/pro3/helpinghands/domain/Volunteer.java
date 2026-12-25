@@ -34,7 +34,7 @@ public class Volunteer {
     @Column(name = "AVATAR_URL")
     private String avatarUrl;
 
-    @ManyToMany(mappedBy = "VOLUNTEERS")
+    @ManyToMany(mappedBy = "volunteers")
     private List<Event> events = new ArrayList<>();
 
     protected Volunteer() {
