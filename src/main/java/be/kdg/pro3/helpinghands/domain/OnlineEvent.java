@@ -1,7 +1,11 @@
 package be.kdg.pro3.helpinghands.domain;
 
 import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
 @Entity
 public class OnlineEvent extends Event{
     private String meetingUrl;
@@ -16,11 +20,4 @@ public class OnlineEvent extends Event{
         this.meetingUrl = meetingUrl;
     }
 
-    public String getMeetingUrl() {
-        return meetingUrl;
-    }
-
-    public void setMeetingUrl(String meetingUrl) {
-        this.meetingUrl = meetingUrl;
-    }
 }
