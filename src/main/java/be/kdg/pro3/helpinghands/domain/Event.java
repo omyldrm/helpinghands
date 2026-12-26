@@ -54,6 +54,11 @@ public class Event {
     protected Event() {
     }
 
+    public Event(String title, EventCategory category) {
+        this.title = title;
+        this.category = category;
+    }
+
     public Event(String title, LocalDate eventDate, int maxVolunteers, EventCategory category, Status status, String bannerUrl, String location) {
         this.title = title;
         this.eventDate = eventDate;
