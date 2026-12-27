@@ -29,6 +29,6 @@ INSERT INTO events (
     ('Event', 'WWF Coastal Cleanup - Great Barrier Reef', DATE '2026-06-08', 'CLEANUP', 'Cape Town', 'PLANNED', 'wwfcleanup.svg.url', 35, 5, NULL, NULL),
     ('Event', 'KDG Student quiz', DATE '2026-12-02', 'EDUCATION', 'Antwerp', 'PLANNED', 'randomkdgphoto.svg.url', 5, 6, NULL, NULL),
     ('OnlineEvent', 'Global Youth Climate Summit Webinar', DATE '2026-04-22', 'EDUCATION', 'Online', 'PLANNED', 'climatesummit.svg.url', 50, 5, 'Zoom', 'https://zoom.us/j/987654321'),
-    ('OnlineEvent', 'UNICEF Emergency Relief Virtual Briefing', DATE '2026-05-15', 'HEALTHCARE', 'Online', 'PLANNED', 'unicefbriefing.svg.url', 100, 3, 'MS Teams', 'https://teams.microsoft.com/l/meetup-join/123'),
-    ('OnlineEvent', 'WWF Wildlife Conservation Livestream', DATE '2026-10-04', 'CLEANUP', 'Online', 'PLANNED', 'wwflivestream.svg.url', 200, 5, 'YouTube Live', 'https://youtube.com/live/123'),
+    ('OnlineEvent', 'UNICEF Emergency Relief Virtual Briefing', DATE '2026-05-15', 'HEALTHCARE', 'Online', 'PLANNED', 'unicefbriefing.svg.url', 10, 3, 'MS Teams', 'https://teams.microsoft.com/l/meetup-join/123'),
+    ('OnlineEvent', 'WWF Wildlife Conservation Livestream', DATE '2026-10-04', 'CLEANUP', 'Online', 'PLANNED', 'wwflivestream.svg.url', 5, 5, 'YouTube Live', 'https://youtube.com/live/123'),
     ('OnlineEvent', 'Helping Hands Open Source Code-Along', DATE '2026-11-12', 'EDUCATION', 'Online', 'PLANNED', 'kdgcodealong.svg.url', 15, 6, 'Google Meet', 'https://meet.google.com/abc-defg-hij');
