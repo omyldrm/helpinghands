@@ -18,4 +18,5 @@ public interface EventService {
                       Status status, String location, Long organizationId);
     Event getEventById(Long id);
     boolean deleteEvent(Long id);
+    void registerVolunteer(Long eventId, Long volunteerId);
 }

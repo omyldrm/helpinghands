@@ -77,6 +77,12 @@
                 <input type="text" id="bannerUrl" class="form-control" th:field="*{bannerUrl}"/>
             </div>
 
+            <div class="mb-3">
+                <label for="meetingUrl" class="form-label" th:text="#{add-events.form.meetingUrl}">Meeting URL (online events only):</label>
+                <input type="url" id="meetingUrl" class="form-control" th:field="*{meetingUrl}" placeholder="https://teams.microsoft.com/..."/>
+                <div class="form-text" th:text="#{add-events.form.meetingUrl.help}">Leave blank if this is an in-person event.</div>
+            </div>
+
             <button type="submit" class="btn btn-primary" th:text="#{add-events.button.submit}">Save Event</button>
         </form>
         <footer th:replace="~{fragments/footer :: footer}"></footer>

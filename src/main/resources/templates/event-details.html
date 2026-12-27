@@ -40,6 +40,24 @@
                     <span th:text="${event.organization.name}">Organization Name</span>
                 </p>
 
+                <h2 class="h5 mt-4">Volunteers (<span th:text="${#lists.size(event.volunteers)}">0</span>/<span th:text="${event.maxVolunteers}">10</span>)</h2>
+                <p th:if="${#lists.isEmpty(event.volunteers)}">No volunteers yet.</p>
+                <ul>
+                    <li th:each="volunteer : ${event.volunteers}">
+                        <a th:href="@{/volunteers/{id}(id=${volunteer.id})}" th:text="${volunteer.fullName}">John Doe</a>
+                    </li>
+                </ul>
+
+                <div class="alert alert-danger" th:if="${error}" th:text="${error}">Error</div>
+
+                <form th:action="@{/events/{id}/volunteers(id=${event.id})}" method="post" class="d-flex gap-2 mb-3">
+                    <select name="volunteerId" class="form-select" aria-label="Volunteer" required>
+                        <option value="">Choose a volunteer</option>
+                        <option th:each="v : ${allVolunteers}" th:value="${v.id}" th:text="${v.fullName}">John Doe</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+
                 <form th:action="@{/events/{id}/delete(id=${event.id})}" method="post" class="d-inline">
                     <button type="submit" class="btn btn-sm btn-danger"
                             onclick="return confirm('Are you sure you want to delete this event?');">

@@ -1,32 +1,53 @@
 package be.kdg.pro3.helpinghands.domain;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+
+@Entity
+@Table(name = "VOLUNTEERS")
 public class Volunteer {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "VOLUNTEER_ID")
     private Long id;
+
+    @Column(name = "FIRST_NAME")
     private String firstName;
+
+    @Column(name = "LAST_NAME")
     private String lastName;
+
+    @Column(name = "EMAIL_ADDRESS")
     private String email;
+
+    @Column(name = "BIRTH_DATE")
     private LocalDate birthDate;
+
+    @Column(name = "IS_STUDENT")
     private boolean isStudent;
+
+    @Column(name = "AVATAR_URL")
     private String avatarUrl;
 
+    @ManyToMany(mappedBy = "volunteers")
     private List<Event> events = new ArrayList<>();
 
-    public Volunteer() {
+    protected Volunteer() {
     }
 
     public Volunteer(String firstName, String lastName, String email,
-                     LocalDate birthDate, boolean isStudent, String avatarUrl, long id) {
+                     LocalDate birthDate, boolean isStudent, String avatarUrl) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
         this.birthDate = birthDate;
         this.isStudent = isStudent;
         this.avatarUrl = avatarUrl;
-        this.id = id;
     }
 
     // M:N — connect this volunteer to an event (sets both sides)

@@ -27,6 +27,7 @@
                 <th th:text="#{events.table.status}">Status</th>
                 <th th:text="#{events.table.maxVolunteers}">Max Volunteers</th>
                 <th th:text="#{events.table.organization}">Organization</th>
+                <th th:text="#{events.table.type}">Type</th>
                 <th></th>
             </tr>
             </thead>
@@ -41,6 +42,19 @@
                 <td th:text="${event.getMaxVolunteers()}">10</td>
                 <td th:text="${event.getOrganization() != null ? event.getOrganization().getName() : #messages.msg('common.none')}">
                     Organization Name
+                </td>
+                <td>
+                    <span th:if="${event instanceof T(be.kdg.pro3.helpinghands.domain.OnlineEvent)}"
+                          class="badge bg-info text-dark"
+                          th:text="#{events.type.online}">Online Event</span>
+                    <div th:if="${event instanceof T(be.kdg.pro3.helpinghands.domain.OnlineEvent)}">
+                        <a th:href="${event.meetingUrl}"
+                           th:text="${event.meetingUrl}"
+                           target="_blank">https://zoom.us/...</a>
+                    </div>
+                    <span th:unless="${event instanceof T(be.kdg.pro3.helpinghands.domain.OnlineEvent)}"
+                          class="badge bg-secondary"
+                          th:text="#{events.type.inPerson}">In-Person</span>
                 </td>
                 <td>
                     <a th:href="@{/events/{id}(id=${event.getId()})}"

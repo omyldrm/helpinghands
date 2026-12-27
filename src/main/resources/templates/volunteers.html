@@ -32,7 +32,8 @@
             <tbody>
             <tr th:each="volunteer : ${volunteers}">
                 <td th:text="${volunteer.getId()}">1</td>
-                <td><img th:if="${volunteer.getAvatarUrl() != null}" th:src="${volunteer.getAvatarUrl()}" th:alt="#{volunteers.table.avatar}" alt="Avatar"/>
+                <td><img th:if="${volunteer.getAvatarUrl() != null}" th:src="${volunteer.getAvatarUrl()}" th:alt="#{volunteers.table.avatar}" alt="Avatar"
+                         width="250" height="250" style="object-fit: contain;"/>
                 </td>
                 <td th:text="${volunteer.getFullName()}">John Doe</td>
                 <td th:text="${volunteer.getEmail()}">Email Address</td>

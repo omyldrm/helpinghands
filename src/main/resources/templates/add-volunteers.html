@@ -5,51 +5,64 @@
     <link rel="stylesheet" th:href="@{/style.css}">
     <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
     <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
-    <title th:text="#{add-organizations.title}">Add New Organization</title>
+    <title>Add New Volunteer</title>
 </head>
 <body>
 <nav th:replace="~{fragments/nav :: navbar}"></nav>
 <div class="container my-4">
     <main>
         <div class="row">
-            <h1 th:text="#{add-organizations.title}">Add New Organization</h1>
+            <h1>Add New Volunteer</h1>
         </div>
 
-        <form th:action="@{/organizations/add}" th:object="${organizationForm}" method="post" novalidate>
-            <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}" th:text="#{add-events.globalError}">
+        <!-- 1. Change th:object to match volunteerForm -->
+        <form th:action="@{/volunteers/add}" th:object="${volunteerForm}" method="post" novalidate>
+
+            <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
                 Please fix the errors below before submitting the form.
             </div>
 
-            <div>
-                <label for="name" th:text="#{add-organizations.form.name}">Name:</label>
-                <input type="text" id="name" th:field="*{name}" required/>
-                <span class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">Name error</span>
+            <!-- First Name -->
+            <div class="mb-3">
+                <label for="firstName" class="form-label">First Name:</label>
+                <input type="text" id="firstName" class="form-control" th:field="*{firstName}" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">First name error</span>
             </div>
 
-            <div>
-                <label for="foundedDate" th:text="#{add-organizations.form.founded}">Founded Date:</label>
-                <input type="date" id="foundedDate" th:field="*{foundedDate}" required/>
-                <span class="text-danger" th:if="${#fields.hasErrors('foundedDate')}" th:errors="*{foundedDate}">Founded date error</span>
+            <!-- Last Name -->
+            <div class="mb-3">
+                <label for="lastName" class="form-label">Last Name:</label>
+                <input type="text" id="lastName" class="form-control" th:field="*{lastName}" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">Last name error</span>
             </div>
 
-            <div>
-                <label for="averageRating" th:text="#{add-organizations.form.rating}">Average Rating (0.0 - 5.0):</label>
-                <input type="number" id="averageRating" step="0.1" min="0" max="5" th:field="*{averageRating}" required/>
-                <span class="text-danger" th:if="${#fields.hasErrors('averageRating')}" th:errors="*{averageRating}">Rating error</span>
+            <!-- Email Address -->
+            <div class="mb-3">
+                <label for="emailAddress" class="form-label">Email Address:</label>
+                <input type="email" id="emailAddress" class="form-control" th:field="*{email}" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Email error</span>
             </div>
 
-            <div>
-                <label for="verified" th:text="#{add-organizations.form.verified}">
-                    Verified: </label>
-                <input type="checkbox" id="verified" th:field="*{verified}"/>
+            <!-- Birth Date -->
+            <div class="mb-3">
+                <label for="birthDate" class="form-label">Birth Date:</label>
+                <input type="date" id="birthDate" class="form-control" th:field="*{birthDate}" required/>
+                <span class="text-danger" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}">Birth date error</span>
             </div>
 
-            <div>
-                <label for="logoUrl" th:text="#{add-organizations.form.logoUrl}">Logo URL:</label>
-                <input type="url" id="logoUrl" th:field="*{logoUrl}"/>
+            <!-- Is Student Checkbox -->
+            <div class="form-check mb-3">
+                <input type="checkbox" id="isStudent" class="form-check-input" th:field="*{student}"/>
+                <label for="isStudent" class="form-check-label">Is Student</label>
             </div>
 
-            <button type="submit" th:text="#{add-organizations.button.submit}">Save Organization</button>
+            <!-- Avatar URL -->
+            <div class="mb-3">
+                <label for="avatarUrl" class="form-label">Avatar URL:</label>
+                <input type="url" id="avatarUrl" class="form-control" th:field="*{avatarUrl}"/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Volunteer</button>
         </form>
         <footer th:replace="~{fragments/footer :: footer}"></footer>
     </main>

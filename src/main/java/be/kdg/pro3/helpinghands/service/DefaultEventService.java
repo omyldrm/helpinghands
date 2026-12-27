@@ -1,11 +1,10 @@
 package be.kdg.pro3.helpinghands.service;
 
-import be.kdg.pro3.helpinghands.domain.Event;
-import be.kdg.pro3.helpinghands.domain.EventCategory;
-import be.kdg.pro3.helpinghands.domain.Organization;
-import be.kdg.pro3.helpinghands.domain.Status;
+import be.kdg.pro3.helpinghands.domain.*;
 import be.kdg.pro3.helpinghands.repository.EventRepository;
 import be.kdg.pro3.helpinghands.repository.OrganizationRepository;
+import be.kdg.pro3.helpinghands.repository.VolunteerRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -16,10 +15,12 @@ import java.util.Objects;
 public class DefaultEventService implements EventService{
     private final EventRepository eventRepository;
     private final OrganizationRepository organizationRepository;
+    private final VolunteerRepository volunteerRepository;
 
-    public DefaultEventService(EventRepository eventRepository, OrganizationRepository organizationRepository) {
+    public DefaultEventService(EventRepository eventRepository, OrganizationRepository organizationRepository, VolunteerRepository volunteerRepository) {
         this.eventRepository = eventRepository;
         this.organizationRepository = organizationRepository;
+        this.volunteerRepository = volunteerRepository;
     }
 
     @Override
@@ -50,7 +51,7 @@ public class DefaultEventService implements EventService{
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("No organization found with ID " + organizationId + "."));
 
-        Event event = new Event(title, date, maxVolunteers, category, status, null, eventRepository.nextId(), location);
+        Event event = new Event(title, date, maxVolunteers, category, status, null, location);
         addEvent(event);
         organization.addEvent(event);
         return event;
@@ -101,5 +102,21 @@ public class DefaultEventService implements EventService{
     @Override
     public boolean deleteEvent(Long id) {
         return eventRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public void registerVolunteer(Long eventId, Long volunteerId) {
+        Event event = getEventById(eventId);
+        Volunteer volunteer = volunteerRepository.getVolunteersById(volunteerId)
+                .orElseThrow(() -> new IllegalArgumentException("Volunteer not found with ID: " + volunteerId));
+
+        if (event.getVolunteers().stream().anyMatch(v -> Objects.equals(v.getId(), volunteerId))) {
+            throw new IllegalArgumentException("This volunteer is already registered.");
+        }
+        if (event.getVolunteers().size() >= event.getMaxVolunteers()) {
+            throw new IllegalArgumentException("This event is full.");
+        }
+        event.addVolunteer(volunteer);
     }
 }

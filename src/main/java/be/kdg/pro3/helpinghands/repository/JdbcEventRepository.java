@@ -17,7 +17,7 @@ import java.util.Optional;
 @Repository
 @Profile("jdbc")
 public class JdbcEventRepository implements EventRepository {
-    private static final List<Event> events = new ArrayList<>();
+    // private static final List<Event> events = new ArrayList<>();
 
     private final JdbcClient jdbcClient;
 
@@ -35,7 +35,6 @@ public class JdbcEventRepository implements EventRepository {
                 categoryStr != null ? EventCategory.valueOf(categoryStr) : null,
                 statusStr != null ? Status.valueOf(statusStr) : null,
                 rs.getString("banner_url"),
-                rs.getLong("event_id"),
                 rs.getString("location"));
     }
 
@@ -111,6 +110,7 @@ public class JdbcEventRepository implements EventRepository {
     }
 
     // need this to know that next free ID = highest existing ID + 1
+    /*
     @Override
     public long nextId() {
         return events.stream()
@@ -120,6 +120,7 @@ public class JdbcEventRepository implements EventRepository {
                 .orElse(0) + 1;
         // skips events without an ID, turns the rest into numbers, takes the max and adds 1
     }
+     */
 
     @Override
     public Optional<Event> findById(Long id) {

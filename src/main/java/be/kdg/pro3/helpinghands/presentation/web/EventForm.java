@@ -15,13 +15,13 @@ public class EventForm {
 
     @NotNull(message = "{validation.event.date.notnull}") // date must be filled in
     @Future(message = "{validation.event.date.future}") // date must be after today
-    @DateTimeFormat(pattern = "yyyy-MM-dd") // matches the format of input type="date"
+    @DateTimeFormat(pattern = "yyyy-MM-dd") // matches the format of <input type="date">
     private LocalDate eventDate;
 
-    @NotBlank(message = "{validation.event.location.notblank}")
+    @NotBlank(message = "{validation.event.location.notblank}") // not null, not empty, not only spaces
     private String location;
 
-    @NotNull(message = "{validation.event.maxVolunteers.notnull}")
+    @NotNull(message = "{validation.event.maxVolunteers.notnull}") // number must be filled in
     @Min(value = 1, message = "{validation.event.maxVolunteers.min}") // at least 1
     @Max(value = 500, message = "{validation.event.maxVolunteers.max}") // at most 500
     private Integer maxVolunteers;
@@ -35,13 +35,15 @@ public class EventForm {
     @NotNull(message = "{validation.event.organization.notnull}") // an organization must be selected
     private Long organizationId;
 
-    // optional
-    private String bannerUrl;
+    private String bannerUrl; // optional, no validation
 
-    // we need this for form binding in sb
+    private String meetingUrl; // optional, filled in = online event
+
+    // Default constructor is required by Spring for form binding
     public EventForm() {
     }
 
+    // Getters and Setters
     public String getTitle() {
         return title;
     }
@@ -104,5 +106,13 @@ public class EventForm {
 
     public void setBannerUrl(String bannerUrl) {
         this.bannerUrl = bannerUrl;
+    }
+
+    public String getMeetingUrl() {
+        return meetingUrl;
+    }
+
+    public void setMeetingUrl(String meetingUrl) {
+        this.meetingUrl = meetingUrl;
     }
 }

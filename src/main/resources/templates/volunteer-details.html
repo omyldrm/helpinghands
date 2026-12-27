@@ -19,6 +19,9 @@
             <h5 class="card-title mb-0" th:text="#{volunteer.details.header}">Volunteer Profile</h5>
         </div>
         <div class="card-body">
+            <img th:if="${volunteer.avatarUrl != null and !volunteer.avatarUrl.isBlank()}"
+                 th:src="${volunteer.avatarUrl}" th:alt="${volunteer.fullName}" alt="Avatar"
+                 width="150" height="150" class="d-block mb-3" style="object-fit: contain;"/>
             <p class="card-text"><strong th:text="#{volunteer.details.id}">ID:</strong> <span th:text="${volunteer.id}">1</span></p>
             <p class="card-text" th:if="${volunteer.email != null}">
                 <strong th:text="#{volunteer.details.email}">Email:</strong> <span th:text="${volunteer.email}">volunteer@example.com</span>
@@ -34,6 +37,17 @@
     </div>
 
     <h3 th:text="#{volunteer.details.events}">Signed-Up Events</h3>
+
+    <div class="alert alert-danger mt-3" th:if="${error}" th:text="${error}">Error</div>
+
+    <form th:action="@{/volunteers/{id}/events(id=${volunteer.id})}" method="post" class="d-flex gap-2 mt-3">
+        <select name="eventId" class="form-select" aria-label="Event" required>
+            <option value="">Choose an event</option>
+            <option th:each="e : ${allEvents}" th:value="${e.id}" th:text="${e.title}">Event</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Assign</button>
+    </form>
+
     <div th:if="${#lists.isEmpty(events)}" class="alert alert-info mt-3" th:text="#{volunteer.details.noEvents}">
         This volunteer is not registered for any events yet.
     </div>

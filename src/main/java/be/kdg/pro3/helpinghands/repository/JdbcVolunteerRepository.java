@@ -14,7 +14,7 @@ import java.util.Optional;
 @Repository
 @Profile("jdbc")
 public class JdbcVolunteerRepository implements VolunteerRepository{
-    private static final List<Volunteer> volunteers = new ArrayList<>();
+    // private static final List<Volunteer> volunteers = new ArrayList<>();
 
     private final JdbcClient jdbcClient;
 
@@ -28,8 +28,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 rs.getString("last_name"),
                 rs.getString("email_address"),
                 rs.getDate("birth_date") != null ? rs.getDate("birth_date").toLocalDate() : null,
-                rs.getBoolean("is_student"), rs.getString("avatar_url"),
-                rs.getLong("volunteer_id") );
+                rs.getBoolean("is_student"), rs.getString("avatar_url"));
     }
 
     public void addVolunteer(Volunteer volunteer) {
@@ -88,6 +87,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 .list();
     }
 
+    /*
     @Override // just a dummy for the repo interface , not gonna actually be used
     public long nextId() {
         return volunteers.stream()
@@ -96,6 +96,7 @@ public class JdbcVolunteerRepository implements VolunteerRepository{
                 .max()
                 .orElse(0) + 1;
     }
+     */
 
     @Override
     public boolean existsById(Long id) {

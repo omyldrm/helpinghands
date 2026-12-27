@@ -16,7 +16,6 @@ public interface EventRepository {
     List<Event> getEventsByVolunteer(Long volunteerId);
     List<Event> getEventsByDate(LocalDate date);
     boolean existsById(Long id);
-    long nextId();
     Optional<Event> findById(Long id);
     boolean deleteById(Long id);
 }

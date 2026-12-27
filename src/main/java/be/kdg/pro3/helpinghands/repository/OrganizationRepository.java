@@ -12,7 +12,6 @@ public interface OrganizationRepository{
     public void addOrganization(Organization organization);
     public List<Organization> getAllOrganizations();
     boolean existsById(Long id);
-    long nextId();
     Optional<Organization> getOrganizationById(Long id);
     boolean deleteById(Long id);
 }
