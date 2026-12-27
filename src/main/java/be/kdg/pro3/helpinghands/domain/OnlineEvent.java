@@ -8,6 +8,7 @@ import lombok.Setter;
 @Setter
 @Entity
 public class OnlineEvent extends Event{
+    private String platform;
     private String meetingUrl;
 
 

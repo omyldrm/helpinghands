@@ -36,6 +36,7 @@ CREATE TABLE events
     banner_url      TEXT,
     max_volunteers  NUMERIC(2),
     organization_id INTEGER     NOT NULL,
+    platform        VARCHAR(50),
     meeting_url VARCHAR(255),
     FOREIGN KEY (organization_id) REFERENCES organizations (organization_id)
 );
