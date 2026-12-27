@@ -34,6 +34,17 @@
     </div>
 
     <h3 th:text="#{volunteer.details.events}">Signed-Up Events</h3>
+
+    <div class="alert alert-danger mt-3" th:if="${error}" th:text="${error}">Error</div>
+
+    <form th:action="@{/volunteers/{id}/events(id=${volunteer.id})}" method="post" class="d-flex gap-2 mt-3">
+        <select name="eventId" class="form-select" aria-label="Event" required>
+            <option value="">Choose an event</option>
+            <option th:each="e : ${allEvents}" th:value="${e.id}" th:text="${e.title}">Event</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Assign</button>
+    </form>
+
     <div th:if="${#lists.isEmpty(events)}" class="alert alert-info mt-3" th:text="#{volunteer.details.noEvents}">
         This volunteer is not registered for any events yet.
     </div>

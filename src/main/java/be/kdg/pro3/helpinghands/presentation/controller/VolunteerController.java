@@ -75,9 +75,9 @@ public class VolunteerController {
         Volunteer volunteer = volunteerService.getVolunteersById(id).orElseThrow(()
                 -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Volunteer not found"));
         List<Event> events = eventService.getEventsByVolunteer(id);
-
         model.addAttribute("volunteer", volunteer);
         model.addAttribute("events", events);
+        model.addAttribute("allEvents", eventService.getAllEvents());
         return "volunteer-details";
     }
 
@@ -86,5 +86,21 @@ public class VolunteerController {
         logger.info("Deleting volunteer with id {}", id);
         volunteerService.deleteVolunteer(id);
         return "redirect:/events";
+    }
+
+    @PostMapping("/{id}/events")
+    public String assignToEvent(@PathVariable("id") Long id, @RequestParam("eventId") Long eventId, Model model) {
+        try {
+            eventService.registerVolunteer(eventId, id);
+        } catch (IllegalArgumentException e) {
+            Volunteer volunteer = volunteerService.getVolunteersById(id).orElseThrow(()
+                    -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Volunteer not found"));
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("volunteer", volunteer);
+            model.addAttribute("events", eventService.getEventsByVolunteer(id));
+            model.addAttribute("allEvents", eventService.getAllEvents());
+            return "volunteer-details";
+        }
+        return "redirect:/volunteers/" + id;
     }
 }
