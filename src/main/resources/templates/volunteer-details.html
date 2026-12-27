@@ -19,6 +19,9 @@
             <h5 class="card-title mb-0" th:text="#{volunteer.details.header}">Volunteer Profile</h5>
         </div>
         <div class="card-body">
+            <img th:if="${volunteer.avatarUrl != null and !volunteer.avatarUrl.isBlank()}"
+                 th:src="${volunteer.avatarUrl}" th:alt="${volunteer.fullName}" alt="Avatar"
+                 width="150" height="150" class="d-block mb-3" style="object-fit: contain;"/>
             <p class="card-text"><strong th:text="#{volunteer.details.id}">ID:</strong> <span th:text="${volunteer.id}">1</span></p>
             <p class="card-text" th:if="${volunteer.email != null}">
                 <strong th:text="#{volunteer.details.email}">Email:</strong> <span th:text="${volunteer.email}">volunteer@example.com</span>
