@@ -55,7 +55,7 @@ public class SdJpaEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(Long id) {
-        return springDataEventRepository.findById(id);
+        return springDataEventRepository.findByIdWithVolunteers(id);
     }
 
     @Override
