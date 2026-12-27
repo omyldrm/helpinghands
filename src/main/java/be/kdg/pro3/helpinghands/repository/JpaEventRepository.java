@@ -71,7 +71,10 @@ public class JpaEventRepository implements EventRepository {
 
     @Override
     public Optional<Event> findById(Long id) {
-        return Optional.ofNullable(em.find(Event.class, id));
+        return em.createQuery("SELECT e FROM Event e LEFT JOIN FETCH e.organization WHERE e.id = :id", Event.class)
+                .setParameter("id", id)
+                .getResultStream()
+                .findFirst();
     }
 
     @Override
