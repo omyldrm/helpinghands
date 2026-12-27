@@ -1,12 +1,12 @@
 INSERT INTO volunteers(first_name, last_name, email_address, birth_date, is_student, avatar_url)
-VALUES ('Omer',   'Yildirim', 'omer.yildirim@student.kdg.be', DATE '2005-06-24', TRUE,  'resources/static/img/omer.jpeg'),
-       ('Naz',    'Aksinir',  'naz.aksinir@student.kdg.be',   DATE '2007-11-23', TRUE,  'resources/static/img/mywife.jpeg'),
-       ('Yigit',  'Yildirim', 'yigit.yildirim@gmail.com',     DATE '2009-01-24', TRUE,  'resources/static/img/yigit.jpeg'),
-       ('Chris',   'Tucker',      'chrissy@gmail.com',            DATE '1971-08-31', FALSE, 'resources/static/img/christ.jpg'),
-       ('Jackie',   'Chan',      'jackiechan@fbi.com',            DATE '1954-07-04', FALSE, 'resources/static/img/jackie.jpg'),
-       ('Victor', 'Osimhen',  'victorosimhen@gmail.com',      DATE '1997-04-22', FALSE, 'resources/static/img/osi.jpg'),
-       ('John', 'Cena', 'ucantcme@gmail.com', DATE '1977-04-23', FALSE, 'resources/static/img/john.jpg'),
-       ('Peter', 'Griffin', 'peter_griffindor@hotmail.com', DATE '1978-10-02', TRUE, 'resources/static/img/pita.png');
+VALUES ('Omer',   'Yildirim', 'omer.yildirim@student.kdg.be', DATE '2005-06-24', TRUE,  '/img/omer.jpeg'),
+       ('Naz',    'Aksinir',  'naz.aksinir@student.kdg.be',   DATE '2007-11-23', TRUE,  '/img/mywife.jpeg'),
+       ('Yigit',  'Yildirim', 'yigit.yildirim@gmail.com',     DATE '2009-01-24', TRUE,  '/img/yigit.jpeg'),
+       ('Chris',   'Tucker',      'chrissy@gmail.com',            DATE '1971-08-31', FALSE, '/img/christ.jpg'),
+       ('Jackie',   'Chan',      'jackiechan@fbi.com',            DATE '1954-07-04', FALSE, '/img/jackie.jpg'),
+       ('Victor', 'Osimhen',  'victorosimhen@gmail.com',      DATE '1997-04-22', FALSE, '/img/osi.jpg'),
+       ('John', 'Cena', 'ucantcme@gmail.com', DATE '1977-04-23', FALSE, '/img/john.jpg'),
+       ('Peter', 'Griffin', 'peter_griffindor@hotmail.com', DATE '1978-10-02', TRUE, '/img/pita.png');
 
 INSERT INTO organizations(name, founded_date, average_rating, is_verified, logo_url)
 VALUES ('Live Nation',         DATE '2010-01-25', 3.9, TRUE,  'https://cdn.prod.website-files.com/69fcec01601a440674da336f/6a060e72c4e409d4794af40e_LN_Logo_Primary_Red-Black_web.webp'),
