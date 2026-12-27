@@ -18,7 +18,7 @@ public interface SpringDataEventRepository extends JpaRepository<Event, Long> {
     @Query("SELECT DISTINCT e FROM Event e LEFT JOIN FETCH e.organization")
     List<Event> findAllWithOrganization();
 
-    @Query("SELECT e FROM Event e LEFT JOIN FETCH e.volunteers WHERE e.id = :id")
+    @Query("SELECT e FROM Event e LEFT JOIN FETCH e.organization LEFT JOIN FETCH e.volunteers WHERE e.id = :id")
     Optional<Event> findByIdWithVolunteers(@Param("id") Long id);
 
     // derived query standard
