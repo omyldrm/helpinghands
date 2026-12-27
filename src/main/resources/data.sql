@@ -5,7 +5,8 @@ VALUES ('Omer',   'Yildirim', 'omer.yildirim@student.kdg.be', DATE '2005-06-24',
        ('Chris',   'Tucker',      'chrissy@gmail.com',            DATE '1971-08-31', FALSE, 'resources/static/img/christ.jpg'),
        ('Jackie',   'Chan',      'jackiechan@fbi.com',            DATE '1954-07-04', FALSE, 'resources/static/img/jackie.jpg'),
        ('Victor', 'Osimhen',  'victorosimhen@gmail.com',      DATE '1997-04-22', FALSE, 'resources/static/img/osi.jpg'),
-       ('John', 'Cena', 'ucantcme@gmail.com', DATE '1977-04-23', FALSE, 'resources/static/img/john.jpg');
+       ('John', 'Cena', 'ucantcme@gmail.com', DATE '1977-04-23', FALSE, 'resources/static/img/john.jpg'),
+       ('Peter', 'Griffin', 'peter_griffindor@hotmail.com', DATE '1978-10-02', TRUE, 'resources/static/img/pita.png');
 
 INSERT INTO organizations(name, founded_date, average_rating, is_verified, logo_url)
 VALUES ('Live Nation',         DATE '2010-01-25', 3.9, TRUE,  'https://cdn.prod.website-files.com/69fcec01601a440674da336f/6a060e72c4e409d4794af40e_LN_Logo_Primary_Red-Black_web.webp'),
