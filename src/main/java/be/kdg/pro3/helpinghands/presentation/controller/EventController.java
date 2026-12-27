@@ -6,6 +6,7 @@ import be.kdg.pro3.helpinghands.presentation.web.UserSessionHistory;
 import be.kdg.pro3.helpinghands.service.EventService;
 import be.kdg.pro3.helpinghands.service.OrganizationService;
 import be.kdg.pro3.helpinghands.presentation.web.EventForm;
+import be.kdg.pro3.helpinghands.service.VolunteerService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,11 +23,13 @@ public class EventController {
     private final EventService eventService;
     private final OrganizationService organizationService;
     private final UserSessionHistory sessionHistory;
+    private final VolunteerService volunteerService;
 
-    public EventController(EventService eventService, OrganizationService organizationService, UserSessionHistory sessionHistory) {
+    public EventController(EventService eventService, OrganizationService organizationService, UserSessionHistory sessionHistory, VolunteerService volunteerService) {
         this.eventService = eventService;
         this.organizationService = organizationService;
         this.sessionHistory = sessionHistory;
+        this.volunteerService = volunteerService;
     }
 
     // get mapping , calls services , puts data in model and returns html file name
@@ -77,6 +80,7 @@ public class EventController {
         Event event = eventService.getEventById(id);
         sessionHistory.addVisit("Event Details (ID: " + id + ")");
         model.addAttribute("event", event);
+        model.addAttribute("allVolunteers", volunteerService.getAllVolunteers());
         return "event-details";
     }
 
@@ -85,5 +89,18 @@ public class EventController {
         logger.info("Deleting event with id {}", id);
         eventService.deleteEvent(id);
         return "redirect:/events";
+    }
+
+    @PostMapping("/{id}/volunteers")
+    public String registerVolunteer(@PathVariable Long id, @RequestParam Long volunteerId, Model model) {
+        try {
+            eventService.registerVolunteer(id, volunteerId);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("error", e.getMessage());
+            model.addAttribute("event", eventService.getEventById(id));
+            model.addAttribute("allVolunteers", volunteerService.getAllVolunteers());
+            return "event-details";
+        }
+        return "redirect:/events/" + id;
     }
 }
